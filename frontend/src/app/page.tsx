@@ -1,2 +1,9 @@
-import { redirect } from "next/navigation";
-export default function Home() { redirect("/login"); }
+"use client";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { getToken } from "@/lib/api";
+export default function Home() {
+  const router = useRouter();
+  useEffect(() => { router.replace(getToken() ? "/dashboard" : "/login"); }, [router]);
+  return <p className="center" role="status">Loading…</p>;
+}
