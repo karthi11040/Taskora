@@ -17,9 +17,9 @@ Status values: TODO, IN_PROGRESS, VERIFIED, BLOCKED, DEFERRED.
 | P04 | Central YAML PBAC | IN_PROGRESS | Safe YAML parser, strict predicate allowlist, bounded recursive evaluator, and mandatory policies added; route coverage/tests remain TODO. |
 | P05 | Projects, members and tasks APIs | TODO | Implement after P03/P04. |
 | P06 | Scoped dashboard/OpenAPI | TODO | Implement with API routes. |
-| P07 | Authentication UI | TODO | Implement against real API. |
+| P07 | Authentication UI | IN_PROGRESS | Login/register screens and same-origin API calls exist in uncommitted `frontend/src/app`; session bootstrap is not implemented. |
 | P08 | Workspace UI | TODO | Implement after API contract. |
-| P09 | Tests and security checks | TODO | Record actual command results only. |
+| P09 | Tests and security checks | TODO | Baseline run found no backend/frontend tests and no Compose file; see `docs/test-report.md`. This is work to implement, not an external blocker. |
 | P10 | Docker fresh-stack verification | TODO | Do not claim before execution. |
 | P11 | Refresh/audit/CI hardening | TODO | Only after mandatory path is green. |
 | P13 | Documentation/final audit | TODO | Final evidence-based review. |
@@ -30,6 +30,8 @@ Status values: TODO, IN_PROGRESS, VERIFIED, BLOCKED, DEFERRED.
 - 2026-12-01: Local repository was empty/uncommitted except untracked `.codegraph/`; no source was overwritten.
 - 2026-12-01: Remote `karthi11040/Taskora` has only an initial README and LICENSE. No remote push is authorized.
 - 2026-12-01: `python -m compileall -q backend\\app` exited 0; `git diff --check` exited 0. These checks validate syntax/whitespace only, not application behavior.
+- 2026-12-01: `python -m pytest -q backend\\tests` exited 4 because the directory does not exist; no T01-T27 case is verified. Compose and frontend checks cannot run because their required files are absent.
+- 2026-12-01: `git log --oneline` shows one local milestone, `05ec496`; the worktree contains uncommitted frontend files and test-report updates. No remote push was performed.
 
 ## Current next step
 
