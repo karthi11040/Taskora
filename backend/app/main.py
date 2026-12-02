@@ -33,7 +33,9 @@ log = logging.getLogger("taskora"); log.handlers = [_handler]; log.setLevel(sett
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    if settings().auto_create_tables: Base.metadata.create_all(engine)
+    if settings().auto_create_tables:
+        try: Base.metadata.create_all(engine)
+        except Exception: log.exception("create_all failed at startup; /api/ready will report DB state")
     yield
 
 app = FastAPI(title="Taskora API", version="1.0.0", lifespan=lifespan)
@@ -136,6 +138,7 @@ async def validation_error(_: Request, exc: RequestValidationError):
 @app.get("/health")
 @app.get("/health/live")
 def live(): return {"data": {"status": "ok"}}
+@app.get("/api/ready")
 @app.get("/ready")
 def ready(db: Session = Depends(get_session)):
     try: db.execute(text("SELECT 1"))
