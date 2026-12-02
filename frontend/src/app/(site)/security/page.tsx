@@ -3,7 +3,7 @@ export const metadata = meta("Security", "How Taskora protects accounts and data
 export default function Page() {
   return (
     <>
-      <section className="page-head"><div className="wrap"><h1>Security</h1><p className="lead">The controls that exist in Taskora today, and nothing more.</p></div></section>
+      <section className="page-head hero-mesh"><div className="wrap"><h1>Security</h1><p className="lead">The controls that exist in Taskora today, and nothing more.</p></div></section>
       <div className="wrap prose">
         <h2>Password hashing</h2><p>Passwords are stored as salted hashes. They cannot be read back.</p>
         <h2>JWT sessions</h2><p>After login the API issues a signed JSON Web Token with an expiry. Requests without a valid token are rejected.</p>

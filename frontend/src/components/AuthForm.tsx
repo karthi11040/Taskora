@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { login, register, setToken } from "@/lib/api";
 import { Brand, ErrorMsg } from "./Shell";
 
-export function AuthForm({ mode }: { mode: "login" | "register" }) {
+export function AuthForm({ mode, email: presetEmail = "" }: { mode: "login" | "register"; email?: string }) {
   const router = useRouter();
   const reg = mode === "register";
   const [error, setError] = useState("");
@@ -35,12 +35,12 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const field = (id: string, label: string, type: string, auto: string) => (
     <div className="field">
       <label htmlFor={id}>{label}</label>
-      <input id={id} name={id} type={type} autoComplete={auto} aria-invalid={!!fields[id]} aria-describedby={fields[id] ? `${id}-e` : undefined} />
+      <input id={id} name={id} defaultValue={id === "email" ? presetEmail : undefined} type={type} autoComplete={auto} aria-invalid={!!fields[id]} aria-describedby={fields[id] ? `${id}-e` : undefined} />
       {fields[id] && <span id={`${id}-e`} className="err">{fields[id]}</span>}
     </div>
   );
   return (
-    <main className="auth"><section className="auth-card">
+    <main className="auth ui hero-mesh"><section className="auth-card">
       <Brand />
       <h1>{reg ? "Create your account" : "Sign in to your workspace"}</h1>
       <p>{reg ? "Start with a secure account, then create your first project." : "Use your account to see your projects and tasks."}</p>
