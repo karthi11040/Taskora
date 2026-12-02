@@ -8,9 +8,10 @@ const UserCtx = createContext<User | null>(null);
 export const useUser = () => useContext(UserCtx)!;
 
 export function Mark({ size = 24 }: { size?: number }) {
-  return <svg width={size} height={size} viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="64" fill="#4F46E5" /><path d="M64 134l44 44 84-98" fill="none" stroke="#fff" strokeWidth="30" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+  // Green disc backing keeps the cream rows legible on light backgrounds.
+  return <svg width={size} height={size} viewBox="353 358 900 900" aria-hidden="true"><circle cx="803" cy="808" r="450" fill="#3F6B4B" /><g fill="#F7E3CC"><rect x="503" y="630" width="598" height="41" /><rect x="777" y="671" width="53" height="70" /><rect x="636" y="740" width="334" height="41" /><rect x="675" y="847" width="255" height="41" /><rect x="675" y="953" width="208" height="41" /></g><path d="M905 945L925 985L993 905" fill="none" stroke="#F7E3CC" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
-export function Brand() { return <div className="brand"><Mark />Taskora</div>; }
+export function Brand() { return <div className="brand"><Mark size={28} />Taskora</div>; }
 
 export function Shell({ children }: { children: ReactNode }) {
   const router = useRouter();
