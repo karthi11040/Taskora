@@ -7,7 +7,10 @@ import { getToken, me, setToken, type User } from "@/lib/api";
 const UserCtx = createContext<User | null>(null);
 export const useUser = () => useContext(UserCtx)!;
 
-export function Brand() { return <div className="brand"><span aria-hidden="true">✓</span>Taskora</div>; }
+export function Mark({ size = 24 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="64" fill="#4F46E5" /><path d="M64 134l44 44 84-98" fill="none" stroke="#fff" strokeWidth="30" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
+export function Brand() { return <div className="brand"><Mark />Taskora</div>; }
 
 export function Shell({ children }: { children: ReactNode }) {
   const router = useRouter();
